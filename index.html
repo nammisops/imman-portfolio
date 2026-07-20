@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imman Campos · Software Engineer</title>
+
+  <!-- Compiled Tailwind production stylesheet -->
+  <link rel="stylesheet" href="dist/output.css" />
+
+  <!-- Global dot-matrix texture: a faint, crisp radial-gradient grid on the body
+       canvas. The muted slate dots sit at 24px spacing and ultra-low opacity, so
+       they read as premium structure without ever competing with the content. -->
+  <style>
+    body {
+      background-color: #ffffff;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.5) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-attachment: fixed;
+    }
+  </style>
+
+  <!-- Fonts: Inter (display sans) + Fira Code (mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body class="min-h-screen antialiased selection:bg-navy selection:text-white">
+
+  <!-- ============================================ -->
+  <!-- HERO BLOCK  (pill nav + two-column hero)      -->
+  <!-- Light slate-50 treatment; the seam to the     -->
+  <!-- white Projects section lands on its existing  -->
+  <!-- border-t.                                      -->
+  <!-- ============================================ -->
+  <div class="text-ink">
+
+    <!-- ---------- Pill-shaped floating navbar ---------- -->
+    <header class="px-4 pt-5 sm:px-6">
+      <nav class="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-slate-200 bg-white/80 px-5 py-3 backdrop-blur-md md:px-7">
+
+        <!-- Logo / Initials -->
+        <a href="#" aria-label="Home" class="group flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-md bg-navy text-white transition-transform duration-200 group-hover:-rotate-6">
+            <!-- star mark -->
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4">
+              <path d="M12 2l2.6 6.9 7.4.4-5.7 4.7 1.9 7.1L12 17.8 5.8 21.1l1.9-7.1L2 9.3l7.4-.4z" />
+            </svg>
+          </span>
+          <span class="text-lg font-extrabold italic tracking-tight text-ink">GC</span>
+        </a>
+
+        <!-- Menu -->
+        <ul class="flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 sm:gap-8 sm:text-sm">
+          <li><a href="#projects" class="transition-colors hover:text-navy">Projects</a></li>
+          <li><a href="#about" class="transition-colors hover:text-navy">About</a></li>
+          <li><a href="#contact" class="transition-colors hover:text-navy">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ---------- Hero: two-column split grid ---------- -->
+    <main>
+      <section class="mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-20 lg:py-24">
+        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+
+          <!-- ===== LEFT COLUMN: visual card + quick stats ===== -->
+          <div class="flex flex-col gap-5">
+
+            <!-- Profile card -->
+            <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+              <div class="aspect-[4/5] w-full">
+                <img
+                  src="assets/profile-picture/profile.jpg"
+                  alt="Imman Campos"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <!-- Bottom fade so the overlay tags stay legible -->
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white/90 to-transparent"></div>
+              <!-- Corner monospace tags -->
+              <span class="absolute bottom-4 left-4 rounded-md border border-slate-200 bg-white/90 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-navy backdrop-blur">Intern</span>
+              <span class="absolute bottom-4 right-4 rounded-md border border-slate-200 bg-white/90 px-2.5 py-1 font-mono text-[0.7rem] tracking-[0.16em] text-slate-500 backdrop-blur">v.2026</span>
+            </div>
+
+            <!-- Quick stats row -->
+            <div class="flex justify-center gap-3">
+              <div class="rounded-xl border border-slate-200 bg-white px-6 py-3 text-center">
+                <p class="text-base font-extrabold tracking-tight text-ink">Ateneo De Manila</p>
+                <p class="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-slate-400">University</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white px-6 py-3 text-center">
+                <p class="text-base font-extrabold tracking-tight text-ink">2027</p>
+                <p class="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-slate-400">Class of</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== RIGHT COLUMN: content + actions ===== -->
+          <div class="flex flex-col">
+
+            <!-- Status badge -->
+            <p class="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.2em] text-slate-500 md:text-sm">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+              </span>
+              Available for internships · Philippines
+            </p>
+
+            <!-- Name -->
+            <p class="mt-8 font-mono text-sm uppercase tracking-[0.22em] text-slate-400">BS Computer Science specializing in Enterprise Systems</p>
+
+            <!-- Main heading -->
+            <h1 class="mt-3 text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+              Hi, I'm Imman.
+            </h1>
+
+            <!-- Body intro -->
+            <p class="mt-8 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg">
+              Hi, I'm Imman. I'm currently studying Computer Science at Ateneo de
+              Manila University. I like getting my hands dirty with real programming
+              problems, whether that's mapping out a relational database or keeping game
+              state in sync between two players. More than any one language, what I bring
+              is curiosity and a genuine eagerness to pick up new frameworks, tools, and
+              patterns as I go.
+            </p>
+
+            <!-- Action button row -->
+            <div class="mt-9 flex flex-wrap items-center gap-3">
+              <a href="#projects" class="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5">
+                See my work <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-navy hover:bg-slate-50">
+                Get in touch
+              </a>
+              <a href="#" class="inline-flex items-center gap-2 rounded-full border border-navy bg-navy/10 px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6" /><path d="M9 13h6" /><path d="M9 17h6" />
+                </svg>
+                Resume
+              </a>
+            </div>
+
+            <!-- Social links footer -->
+            <div class="mt-12 flex flex-wrap items-center gap-5 border-t border-slate-200 pt-7">
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">Find me</span>
+              <div class="flex items-center gap-2">
+                <a href="https://github.com/subigray" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                   class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-navy hover:bg-navy hover:text-white">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="h-[18px] w-[18px]">
+                    <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z" />
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/grayfhiel-imman-campos-253714332/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                   class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-navy hover:bg-navy hover:text-white">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="h-[18px] w-[18px]">
+                    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+                  </svg>
+                </a>
+                <a href="mailto:immancampos@gmail.com" aria-label="Email"
+                   class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-navy hover:bg-navy hover:text-white">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="h-[18px] w-[18px]">
+                    <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- PROJECTS                                      -->
+  <!-- ============================================ -->
+  <section id="projects" class="border-t border-line">
+    <div class="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
+
+      <!-- Section heading -->
+      <h2 class="text-3xl font-black tracking-tight md:text-4xl">Projects</h2>
+      <p class="mt-3 font-mono text-xs text-ink/50 md:text-sm">
+        A few of my favorite school projects, spanning full-stack web development, networked game programming, and object-oriented design.
+      </p>
+
+      <!-- 3-column card grid -->
+      <div class="mt-10 grid items-stretch gap-6 md:mt-12 md:grid-cols-3 md:gap-7">
+
+        <!-- ---------- CommonGrounds ---------- -->
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:border-navy hover:ring-2 hover:ring-navy/30">
+
+          <!-- Header image -->
+          <div class="aspect-video w-full overflow-hidden border-b border-line bg-slate-50">
+            <img src="assets/common-grounds%20ss/events.png" alt="CommonGrounds Local Events module" class="h-full w-full object-cover object-top" />
+          </div>
+
+          <!-- Body -->
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-extrabold tracking-tight text-ink">CommonGrounds</h3>
+            <p class="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink/40">Web Application</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink/70">
+              A single Django web application that brings five neighborhood activities, a marketplace, a book-lending club, a commissions board, a DIY hub, and a local events calendar, into one role-based account system. The whole platform follows Django's model-view-template structure on a SQLite backend, with shared authentication gating what each member can see and do across every module.
+            </p>
+
+            <!-- Contribution note: explicit, accurate team credit -->
+            <p class="mt-3 rounded-lg border border-navy/30 bg-blue-50 px-3 py-2 text-xs leading-relaxed text-slate-700">
+              <strong class="font-semibold text-navy">My role:</strong> on a 5-person team, my contribution was strictly the Local Events module, which I built end to end: event creation, category management, capacity-limited sign-ups, and the full RSVP and withdrawal flow.
+            </p>
+
+            <!-- Tech badges -->
+            <ul class="mt-4 flex flex-wrap items-center gap-1.5 font-mono text-[0.7rem]">
+              <li class="rounded bg-slate-100 px-2 py-1 font-medium text-navy">Python</li>
+              <li class="rounded bg-slate-100 px-2 py-1 font-medium text-navy">Django 5.2</li>
+              <li class="rounded bg-slate-100 px-2 py-1 font-medium text-navy">SQLite</li>
+              <li class="px-1 py-1 text-ink/40">+4</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ---------- Bayani Brawl ---------- -->
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:border-navy hover:ring-2 hover:ring-navy/30">
+
+          <!-- Header image -->
+          <div class="aspect-video w-full overflow-hidden border-b border-line bg-slate-50">
+            <img src="assets/bayani-brawl%20ss/1.jpg" alt="Bayani Brawl gameplay" class="h-full w-full object-cover" />
+          </div>
+
+          <!-- Body -->
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-extrabold tracking-tight text-ink">Bayani Brawl</h3>
+            <p class="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink/40">Networked Game</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink/70">
+              A two-player, Smash-style platform fighter rooted in Filipino mythology, pitting the Aswang against the Tikbalang. The twist is that it syncs live combat across two separate machines over a TCP socket connection, with an authoritative game server holding the single source of truth so neither client can drift out of sync. Each player runs a Java Swing client that renders the match and streams inputs to the server, which resolves movement, hits, and damage before broadcasting the agreed state back to both sides.
+            </p>
+
+            <!-- Tech badges -->
+            <ul class="mt-4 flex flex-wrap items-center gap-1.5 font-mono text-[0.7rem]">
+              <li class="rounded bg-slate-100 px-2 py-1 font-medium text-navy">Java</li>
+              <li class="rounded bg-slate-100 px-2 py-1 font-medium text-navy">Java Swing</li>
+              <li class="rounded bg-slate-100 px-2 py-1 font-medium text-navy">Sockets (TCP)</li>
+              <li class="px-1 py-1 text-ink/40">+2</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ---------- Stringscape ---------- -->
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-200 hover:border-navy hover:ring-2 hover:ring-navy/30">
+
+          <!-- Header image: both modes side by side, neatly split -->
+          <div class="grid aspect-video w-full grid-cols-2 gap-px overflow-hidden border-b border-line bg-line">
+            <img src="assets/guitar-strings/stringscape.png" alt="Stringscape in Electric mode, styled as a Fender" class="h-full w-full bg-slate-50 object-cover" />
+            <img src="assets/guitar-strings/stringscape-acoustic.png" alt="Stringscape in Acoustic mode, styled as a Taylor" class="h-full w-full bg-slate-50 object-cover" />
+          </div>
+
+          <!-- Body -->
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-extrabold tracking-tight text-ink">Stringscape</h3>
+            <p class="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink/40">Interactive Graphics</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink/70">
+              An interactive 2D scene of a guitar and amp where the on-screen strings actually play sound when you click them. The whole scene is hand-drawn with Java 2D graphics inside a Swing canvas, and clickable hit-regions over each string map a tap to its matching note. It ships with two switchable looks, an electric Fender mode and an acoustic Taylor mode, each repainting the scene and swapping in its own set of sounds.
+            </p>
+
+            <!-- Tech badges -->
+            <ul class="mt-4 flex flex-wrap items-center gap-1.5 font-mono text-[0.7rem]">
+              <li class="rounded bg-slate-100 px-2 py-1 font-medium text-navy">Java</li>
+              <li class="rounded bg-slate-100 px-2 py-1 font-medium text-navy">Java 2D Graphics</li>
+              <li class="rounded bg-slate-100 px-2 py-1 font-medium text-navy">Swing</li>
+              <li class="px-1 py-1 text-ink/40">+1</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- COURSEWORK & FOUNDATIONAL LABS (accordion)    -->
+  <!-- ============================================ -->
+  <section id="coursework" class="border-t border-line">
+    <div class="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
+
+      <!-- Section heading -->
+      <h2 class="text-3xl font-black tracking-tight md:text-4xl">Coursework &amp; Foundational Labs</h2>
+      <p class="mt-3 font-mono text-xs text-ink/50 md:text-sm">
+        The groundwork behind the projects above, built one lab at a time.
+      </p>
+
+      <!-- Always-open coursework layout (HOA1 to HOA3 + RecipeBook + Card Clash) -->
+      <div class="mt-12 overflow-hidden rounded-2xl border border-line bg-white md:mt-16">
+        <div class="space-y-12 px-7 py-10 md:space-y-16 md:px-12 md:py-14">
+
+              <!-- RecipeBook -->
+              <div class="rounded-xl border border-line p-6 md:p-8">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <h3 class="font-extrabold tracking-tight">RecipeBook</h3>
+                    <p class="mt-1 text-sm text-ink/60">Django template &amp; routing web app (intro project, Django)</p>
+                  </div>
+                  <ul class="flex flex-wrap gap-2 font-mono text-xs text-ink/70">
+                    <li class="rounded-full border border-line px-3 py-1.5">Python</li>
+                    <li class="rounded-full border border-line px-3 py-1.5">Django</li>
+                    <li class="rounded-full border border-line px-3 py-1.5">SQLite</li>
+                    <li class="rounded-full border border-line px-3 py-1.5">Django Template Language</li>
+                  </ul>
+                </div>
+                <p class="mt-5 text-sm leading-relaxed text-ink/60">
+                  My first real Django project: a server-rendered recipe browser with a recipe list and per-recipe detail pages. It was where I got comfortable with how Django routes a URL to a view and passes context into a template, so I leaned into clean routing and the standard model-view-template structure to keep things tidy.
+                </p>
+              </div>
+
+              <!-- Card Clash -->
+              <div class="rounded-xl border border-line p-6 md:p-8">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <h3 class="font-extrabold tracking-tight">Card Clash</h3>
+                    <p class="mt-1 text-sm text-ink/60">Turn-based console &amp; GUI card battler (OOP course, Java)</p>
+                  </div>
+                  <ul class="flex flex-wrap gap-2 font-mono text-xs text-ink/70">
+                    <li class="rounded-full border border-line px-3 py-1.5">Java</li>
+                    <li class="rounded-full border border-line px-3 py-1.5">Java Swing</li>
+                    <li class="rounded-full border border-line px-3 py-1.5">OOP</li>
+                    <li class="rounded-full border border-line px-3 py-1.5">CLI Args</li>
+                  </ul>
+                </div>
+                <p class="mt-5 text-sm leading-relaxed text-ink/60">
+                  A two-player card battler where you draw, attack, and swap typed cards to wipe out your opponent's hand. The same rules engine drives two front-ends, a <code class="rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.8em]">GameConsole</code> text interface and a <code class="rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.8em]">SimpleGUI</code> Swing window, so this was where object-oriented design clicked for me. Each class does one job: <code class="rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.8em]">Card</code> for identity and damage, <code class="rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.8em]">Player</code> for hand management, and <code class="rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.8em]">GameMaster</code> for the rules.
+                </p>
+              </div>
+
+              <!-- Topics Covered -->
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-ink/40">Topics Covered</h3>
+                <ul class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-ink/70">
+                  <li class="rounded-full border border-line px-3 py-1.5">Python scripting</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">Java fundamentals</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">Object-oriented programming</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">Single-responsibility design</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">Engine / UI separation</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">Interfaces &amp; polymorphism</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">Algorithmic problem solving</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">Array manipulation</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">String processing</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">2D geometry &amp; collision detection</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">GUI programming with Swing</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">File / console I/O</li>
+                  <li class="rounded-full border border-line px-3 py-1.5">Game logic (terminal Wordle clone)</li>
+                </ul>
+              </div>
+
+              <!-- Summary -->
+              <div>
+                <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-ink/40">Summary</h3>
+                <p class="mt-5 max-w-3xl leading-relaxed text-ink/60">
+                  These were the labs (HOA1 to HOA3) and smaller exercises where I picked up the basics in Python and Java. I started with simple scripting and algorithm problems, then worked up to writing interface-driven, object-oriented code. A few stuck with me: an <code class="rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.8em]">Operation</code> interface I could swap different algorithms behind (greatest-sum, largest-integers, uniqueness checks), some geometry and collision work (<code class="rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.8em]">MyRectangle</code>, <code class="rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.8em]">CollisionTester</code>), and a little state-driven <code class="rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.8em]">CoffeeMachine</code>. Card Clash was where it all came together: splitting one rules engine across a console and a Swing front-end taught me to keep each class focused on a single responsibility. Nothing flashy, but keeping each one documented and readable is the habit I carried into the bigger projects above.
+                </p>
+              </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SKILLS                                        -->
+  <!-- ============================================ -->
+  <section id="about" class="border-t border-line">
+    <div class="mx-auto max-w-6xl px-6 py-20 md:px-8 md:py-28">
+
+      <!-- Section heading -->
+      <h2 class="text-3xl font-black tracking-tight md:text-4xl">Skills</h2>
+      <p class="mt-3 font-mono text-xs text-ink/50 md:text-sm">
+        The toolkit behind the projects above.
+      </p>
+
+      <!-- Three columns -->
+      <div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-16 md:grid-cols-3">
+
+        <!-- Languages -->
+        <div class="bg-white p-7 md:p-10">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-ink/40">Languages</h3>
+          <ul class="mt-5 space-y-2.5 font-mono text-sm text-ink/80">
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>Python</li>
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>Java</li>
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>HTML5</li>
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>CSS3</li>
+          </ul>
+        </div>
+
+        <!-- Frameworks & Libraries -->
+        <div class="bg-white p-7 md:p-10">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-ink/40">Frameworks &amp; Libraries</h3>
+          <ul class="mt-5 space-y-2.5 font-mono text-sm text-ink/80">
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>Django</li>
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>Java Swing</li>
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>Java Sockets</li>
+          </ul>
+        </div>
+
+        <!-- Tools & Databases -->
+        <div class="bg-white p-7 md:p-10">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-ink/40">Tools &amp; Databases</h3>
+          <ul class="mt-5 space-y-2.5 font-mono text-sm text-ink/80">
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>Git</li>
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>GitHub</li>
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>SQLite</li>
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>Gunicorn</li>
+            <li class="flex items-center gap-3"><span class="h-1 w-1 rounded-full bg-ink/30"></span>WhiteNoise</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- CONTACT FOOTER                                -->
+  <!-- ============================================ -->
+  <footer id="contact" class="border-t border-line">
+    <div class="mx-auto max-w-6xl px-6 py-24 text-center md:px-8 md:py-32">
+
+      <h2 class="text-3xl font-black tracking-tight md:text-5xl">Let's build something.</h2>
+      <p class="mx-auto mt-5 max-w-md leading-relaxed text-ink/60">
+        Open to collaboration, internships, and a good engineering problem. Reach out through any
+        of the channels below.
+      </p>
+
+      <!-- Links -->
+      <div class="mt-12 flex flex-wrap items-center justify-center gap-3 md:gap-4">
+        <a href="https://github.com/subigray" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium transition-colors hover:border-navy hover:bg-navy hover:text-white">
+          <span aria-hidden="true">💻</span> GitHub
+        </a>
+        <a href="mailto:immancampos@gmail.com"
+           class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium transition-colors hover:border-navy hover:bg-navy hover:text-white">
+          <span aria-hidden="true">📧</span> Email
+        </a>
+        <a href="https://www.linkedin.com/in/grayfhiel-imman-campos-253714332/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium transition-colors hover:border-navy hover:bg-navy hover:text-white">
+          <span aria-hidden="true">💼</span> LinkedIn
+        </a>
+        <a href="#"
+           class="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-navy/85">
+          <span aria-hidden="true">📄</span> Download Resume
+        </a>
+      </div>
+
+      <!-- Sign-off -->
+      <p class="mt-16 font-mono text-xs text-ink/40">
+        © <span id="year">2026</span> Grayfhiel Imman M. Campos · Built with HTML &amp; Tailwind CSS.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================ -->
+  <!-- SCRIPTS                                        -->
+  <!-- ============================================ -->
+  <script>
+    // Keep the footer year current.
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
